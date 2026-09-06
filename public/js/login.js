@@ -6,6 +6,21 @@ if (localStorage.getItem('token')) {
     window.location.href = '/index.html';
 }
 
+const themeToggle = document.getElementById('themeToggle');
+const savedTheme = localStorage.getItem('theme') || 'light';
+
+function applyTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('theme', theme);
+}
+
+applyTheme(savedTheme);
+
+themeToggle.addEventListener('click', () => {
+    const current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+});
+
 loginForm.addEventListener('submit', async (e) => {
     e.preventDefault();
     messageEl.textContent = '';
