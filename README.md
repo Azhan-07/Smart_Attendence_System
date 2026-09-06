@@ -202,4 +202,4 @@ This project is for educational / internal use.
 
 ---
 
-Made with ❤️ and Node.js
+Made with ❤️ by Azhan Abdullah
